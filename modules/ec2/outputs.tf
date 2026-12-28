@@ -35,3 +35,8 @@ output "web_server_url" {
   description = "URL to access the web server"
   value       = "http://${aws_eip.web_server_eip.public_ip}"
 }
+
+output "iam_role_name" {
+  description = "Name of the EC2 instance IAM role"
+  value       = aws_iam_role.web_server.name
+}
