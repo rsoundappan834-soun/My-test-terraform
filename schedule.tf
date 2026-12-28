@@ -14,7 +14,7 @@ data "archive_file" "lambda_auto_stop" {
 }
 
 resource "aws_iam_role" "lambda_ec2_control" {
-  name = "${var.project_name}-lambda-ec2-control-role"
+  name = "my-test-project-lambda"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
