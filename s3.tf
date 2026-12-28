@@ -1,8 +1,8 @@
 resource "aws_s3_bucket" "project" {
-  bucket = "cst-fr-dev-bucket"
+  bucket = "my-test-project-s3-bucket"
 
   tags = {
-    Name        = "cst-fr-dev-bucket"
+    Name        = "my-test-project-s3-bucket"
     Project     = var.project_name
     Environment = "development"
   }
@@ -29,7 +29,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "project" {
 
 resource "aws_iam_policy" "project_bucket_access" {
   name        = "${var.project_name}-s3-bucket-access"
-  description = "Allows the EC2 instance role to list and manage objects in cst-fr-dev-bucket."
+  description = "Allows the EC2 instance role to list and manage objects in my-test-project-s3-bucket."
 
   policy = jsonencode({
     Version = "2012-10-17"
